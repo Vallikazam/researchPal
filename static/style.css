@@ -1,0 +1,407 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.subtitle {
+    font-size: 1.2em;
+    opacity: 0.9;
+}
+
+.disclaimer {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 15px 20px;
+    margin: 20px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    color: #856404;
+}
+
+main {
+    padding: 30px;
+}
+
+.search-section {
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+}
+
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none;
+}
+
+.results {
+    margin-top: 30px;
+}
+
+.results-header {
+    margin-bottom: 20px;
+}
+
+.results-header h2 {
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+.topic-display {
+    color: #666;
+    font-style: italic;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+}
+
+.tab-btn {
+    padding: 12px 24px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-size: 1em;
+    color: #666;
+    transition: all 0.3s;
+}
+
+.tab-btn:hover {
+    color: #667eea;
+}
+
+.tab-btn.active {
+    color: #667eea;
+    border-bottom-color: #667eea;
+    font-weight: 600;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.summary-card {
+    background: #f8f9fa;
+    border-left: 4px solid #667eea;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.summary-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.summary-card h3 {
+    color: #667eea;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.summary-card a {
+    color: #667eea;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.summary-card a:hover {
+    text-decoration: underline;
+}
+
+.summary-text {
+    margin: 15px 0;
+    line-height: 1.6;
+    color: #555;
+}
+
+.key-points {
+    margin-top: 15px;
+}
+
+.key-points h4 {
+    color: #764ba2;
+    margin-bottom: 10px;
+    font-size: 1em;
+}
+
+.key-points ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.key-points li {
+    padding: 8px 0;
+    padding-left: 25px;
+    position: relative;
+    color: #666;
+}
+
+.key-points li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #667eea;
+    font-weight: bold;
+}
+
+.quotes {
+    margin-top: 15px;
+    padding: 15px;
+    background: #fff;
+    border-left: 3px solid #ffc107;
+    border-radius: 5px;
+}
+
+.quotes h4 {
+    color: #856404;
+    margin-bottom: 10px;
+    font-size: 1em;
+}
+
+.quotes blockquote {
+    margin: 10px 0;
+    padding: 10px;
+    background: #fffbf0;
+    border-radius: 5px;
+    font-style: italic;
+    color: #666;
+}
+
+.structure-content,
+.bibliography-content {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.structure-content h3,
+.bibliography-content h3 {
+    color: #667eea;
+    margin-bottom: 20px;
+}
+
+.structure-content ol,
+.bibliography-content ol {
+    padding-left: 25px;
+}
+
+.structure-content li {
+    margin: 10px 0;
+    line-height: 1.8;
+    padding: 8px 0;
+    list-style: none;
+}
+
+.structure-item {
+    padding-left: 10px;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.structure-level-0 {
+    padding-left: 10px;
+    border-left-color: #667eea;
+}
+
+.structure-level-1 {
+    padding-left: 30px;
+    border-left-color: #9ca3db;
+}
+
+.structure-level-2 {
+    padding-left: 50px;
+    border-left-color: #c4c9e8;
+}
+
+.structure-title {
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 6px;
+    font-size: 1em;
+}
+
+.structure-level-0 .structure-title {
+    font-weight: 600;
+    color: #667eea;
+    font-size: 1.05em;
+}
+
+.structure-description {
+    font-size: 0.9em;
+    color: #666;
+    font-weight: 400;
+    font-style: italic;
+    margin-top: 4px;
+    padding-left: 12px;
+    border-left: 2px solid #e0e0e0;
+    line-height: 1.6;
+}
+
+.bibliography-content li {
+    margin: 10px 0;
+    line-height: 1.8;
+    color: #555;
+    text-align: justify;
+}
+
+.bibliography-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.bibliography-item:last-child {
+    border-bottom: none;
+}
+
+.bib-link {
+    color: #667eea;
+    text-decoration: none;
+    word-break: break-all;
+    font-size: 0.95em;
+}
+
+.bib-link:hover {
+    text-decoration: underline;
+    color: #764ba2;
+}
+
+.error {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #dc3545;
+    margin-top: 20px;
+}
+
+footer {
+    background: #f8f9fa;
+    padding: 20px;
+    text-align: center;
+    color: #666;
+    font-size: 0.9em;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2em;
+    }
+    
+    .tabs {
+        flex-direction: column;
+    }
+    
+    .tab-btn {
+        width: 100%;
+        text-align: left;
+    }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResearchPal - AI помощник для курсовых и дипломов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔬 ResearchPal</h1>
+            <p class="subtitle">AI-помощник для поиска и анализа научных материалов</p>
+        </header>
+
+        <div class="disclaimer">
+            <strong>⚠️ Важно:</strong> ResearchPal — это инструмент-помощник для поиска и анализа материалов. 
+            Он не заменяет самостоятельную работу и критическое мышление. Всегда проверяйте источники 
+            и используйте информацию ответственно.
+        </div>
+
+        <main>
+            <div class="search-section">
+                <form id="researchForm">
+                    <div class="form-group">
+                        <label for="topic">Тема исследования:</label>
+                        <input 
+                            type="text" 
+                            id="topic" 
+                            name="topic" 
+                            placeholder="Например: Влияние инфляции на экономику Казахстана 2020–2025"
+                            required
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label for="numSources">Количество источников:</label>
+                        <select id="numSources" name="numSources">
+                            <option value="5">5</option>
+                            <option value="10" selected>10</option>
+                            <option value="15">15</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="searchBtn">🔍 Найти материалы</button>
+                </form>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Ищу источники и анализирую материалы...</p>
+            </div>
+
+            <div id="results" class="results hidden">
+                <div class="results-header">
+                    <h2>Результаты исследования</h2>
+                    <p class="topic-display" id="topicDisplay"></p>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="summaries">Суммаризации</button>
+                    <button class="tab-btn" data-tab="structure">Структура работы</button>
+                    <button class="tab-btn" data-tab="bibliography">Библиография</button>
+                </div>
+
+                <div class="tab-content active" id="summariesTab">
+                    <div id="summariesContent"></div>
+                </div>
+
+                <div class="tab-content" id="structureTab">
+                    <div class="structure-content">
+                        <h3>Рекомендуемая структура работы:</h3>
+                        <ol id="structureList"></ol>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="bibliographyTab">
+                    <div class="bibliography-content">
+                        <h3>Список литературы:</h3>
+                        <ol id="bibliographyList"></ol>
+                    </div>
+                </div>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+        </main>
+
+        <footer>
+            <p>ResearchPal © 2024 | Помощник для студентов и исследователей</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
